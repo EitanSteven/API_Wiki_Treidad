@@ -1,0 +1,7 @@
+node_modules/
+api.http
+.env
+.env.*
+!.env.example
+database_mock_response.json
+
