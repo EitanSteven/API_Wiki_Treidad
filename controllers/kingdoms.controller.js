@@ -42,7 +42,7 @@ export const getKingdomCharacters = async (req, res, next) => {
     // notas.
     const { data, error } = await supabase
       .from('notes')
-      .select('id, slug, title, categoria, resumen')
+      .select('id, slug, title, categoria, resumen, cover_image')
       .ilike('categoria', `%${kingdom_slug}%`)
       .ilike('categoria', `%${normalizedRecourse}%`)
 

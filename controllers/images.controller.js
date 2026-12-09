@@ -21,6 +21,14 @@ const sanitizeSegment = (value, fallback) => {
   return cleaned || fallback
 }
 
+const sanitizeFolderPath = (value, fallback) => {
+  const segments = String(value || '')
+    .split('/')
+    .map((part) => sanitizeSegment(part, ''))
+    .filter(Boolean)
+  return segments.length > 0 ? segments.join('/') : fallback
+}
+
 export const uploadImage = async (req, res, next) => {
   try {
     if (!req.file) {
@@ -29,7 +37,7 @@ export const uploadImage = async (req, res, next) => {
       throw error
     }
 
-    const safeFolder = sanitizeSegment(req.body?.folder, 'general')
+    const safeFolder = sanitizeFolderPath(req.body?.folder, 'general')
     const origExt = path.extname(req.file.originalname)
     const rawExt = origExt.toLowerCase()
     const ext = ALLOWED_EXTS.has(rawExt)
@@ -82,7 +90,7 @@ export const uploadImage = async (req, res, next) => {
 export const listImages = async (req, res, next) => {
   try {
     const rawFolder = req.query.folder ? String(req.query.folder) : ''
-    const folder = rawFolder ? sanitizeSegment(rawFolder, '') : ''
+    const folder = rawFolder ? sanitizeFolderPath(rawFolder, '') : ''
 
     const { data, error } = await supabase.storage
       .from(BUCKET_NAME)

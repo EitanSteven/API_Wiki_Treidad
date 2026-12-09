@@ -108,7 +108,7 @@ export const login = async (req, res, next) => {
     const { password: _omit, ...user } = userDatabase
 
     res.status(200).json({
-      succes: true,
+      success: true,
       message: 'Usuario logeado correctamente',
       data: {
         token,

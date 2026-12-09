@@ -85,7 +85,7 @@ export const newNote = async (req, res, next) => {
 
     if (error) throw error
 
-    res.status(201).json({ succes: true, data })
+    res.status(201).json({ success: true, data })
   } catch (error) {
     next(error)
   }
@@ -107,7 +107,7 @@ export const updateNote = async (req, res, next) => {
 
     if (error) throw error
 
-    res.status(200).json({ succes: true, data })
+    res.status(200).json({ success: true, data })
   } catch (error) {
     next(error)
   }
@@ -123,7 +123,7 @@ export const deleteNote = async (req, res, next) => {
 
     if (error) throw error
     res.status(200).json({
-      succes: true,
+      success: true,
       message: `Nota de ID ${noteId}, eliminada correctamente.`,
     })
   } catch (error) {
